@@ -1,0 +1,111 @@
+---
+title: Integrations and Data Connections
+description: Learn how to connect Danilo Ramos Documentation with popular marketing tools and data sources to populate your dashboards with real-time information.
+---
+
+## Overview
+
+Connect Danilo Ramos Documentation to your favorite marketing tools to pull in live data for client dashboards. Supported integrations include Google Analytics for website traffic, Meta Ads for Facebook and Instagram campaigns, LinkedIn Ads, and Twitter Analytics. These connections enable automatic data syncing every 15 minutes, ensuring your dashboards always show current metrics like impressions, clicks, and conversions.
+
+<Columns cols={3}>
+  <Card title="Google Analytics" icon="activity" href="#google-analytics">
+    Track website sessions, bounce rates, and goal completions.
+  </Card>
+  <Card title="Meta Ads" icon="facebook" href="#meta-ads">
+    Monitor ad spend, reach, and ROI across Facebook and Instagram.
+  </Card>
+  <Card title="LinkedIn Ads" icon="linkedin" href="#linkedin-ads">
+    Analyze B2B campaign performance and lead generation.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  You need admin access to your marketing accounts to authorize connections. Review data permissions before connecting to avoid over-sharing sensitive metrics.
+</Callout>
+
+## Connect Google Analytics
+
+Follow these steps to link your Google Analytics property.
+
+<Tabs>
+  <Tab title="Web" icon="globe">
+    <Steps>
+      <Step title="Create OAuth Credentials" icon="key">
+        Visit the [Google Cloud Console](https://console.cloud.google.com/), create a new project, and enable the Google Analytics API. Generate OAuth 2.0 credentials with scopes `https://www.googleapis.com/auth/analytics.readonly`.
+      </Step>
+      <Step title="Authorize in Danilo Ramos" icon="link">
+        Navigate to **Settings > Integrations** in your dashboard. Select Google Analytics, paste your `CLIENT_ID` and `CLIENT_SECRET`, and authorize the connection.
+      </Step>
+      <Step title="Select Property" icon="database">
+        Choose your Analytics property and view ID. Data sync starts immediately.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="API Key (Legacy)" icon="code">
+    <Steps>
+      <Step title="Generate API Key">
+        Use a service account key for server-side access. Download the JSON key file.
+      </Step>
+      <Step title="Upload Key">
+        In Danilo Ramos, upload the JSON under **Advanced > Service Account**.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Data Import and Synchronization
+
+Once connected, Danilo Ramos imports historical data for the past 30 days and syncs new metrics every 15 minutes. Customize sync intervals in **Settings > Data Sync**.
+
+```mermaid
+sequenceDiagram
+    participant U as User Dashboard
+    participant D as Danilo Ramos
+    participant G as Google Analytics
+    U->>D: View Metrics
+    D->>G: Fetch Data (every 15m)
+    G->>D: Return Metrics
+    D->>U: Display Live Data
+```
+
+| Metric          | Sync Frequency | Retention |
+|-----------------|----------------|-----------|
+| Sessions        | 15 minutes     | 90 days   |
+| Conversions     | 15 minutes     | 30 days   |
+| Bounce Rate     | Hourly         | 7 days    |
+
+## Troubleshooting Common Issues
+
+<ExpandableGroup>
+  <Expandable title="Connection Fails with 403 Error" default-open="false">
+    This occurs due to insufficient scopes. Reauthorize with `analytics.readonly` scope. Clear browser cache and retry.
+  </Expandable>
+  <Expandable title="Data Not Updating">
+    Check sync status in **Settings > Status**. Verify your account has recent activity. Force a manual sync if needed.
+  </Expandable>
+  <Expandable title="Rate Limit Exceeded">
+    Google enforces quotas. Upgrade to Analytics 360 or reduce sync frequency to hourly.
+  </Expandable>
+</ExpandableGroup>
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+// Example: Fetch metrics via Danilo Ramos API
+const response = await fetch('https://api.daniloramos.app/v1/metrics/ga', {
+  headers: { Authorization: `Bearer ${YOUR_API_TOKEN}` }
+});
+const data = await response.json();
+console.log(data.sessions);
+```
+```python
+# Example: Python client for metrics
+import requests
+response = requests.get(
+    'https://api.daniloramos.app/v1/metrics/ga',
+    headers={'Authorization': f'Bearer {YOUR_API_TOKEN}'}
+)
+print(response.json()['sessions'])
+```
+</CodeGroup>
+
+For other integrations like Meta Ads, follow similar OAuth flows in the dashboard. Contact support if issues persist.

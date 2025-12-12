@@ -1,0 +1,113 @@
+---
+title: Introduction to Danilo Ramos Documentation
+description: Discover the Danilo Ramos Documentation web app, a powerful tool designed for marketing consultants to create customized dashboards for clients to visualize marketing results and data effectively.
+---
+
+## Overview
+
+Welcome to Danilo Ramos Documentation, the web app that empowers marketing consultants like you to build stunning, customized dashboards. You create interactive visualizations of campaign performance, ROI metrics, and client-specific data, helping your clients make data-driven decisions effortlessly. Share secure links or embed dashboards directly into reports, all with the brand color `#3B82F6` for a professional touch.
+
+This app streamlines your workflow by connecting to popular marketing platforms like Google Analytics, Facebook Ads, and HubSpot. Target users include marketing consultants who design the dashboards and their clients who view real-time results without needing technical skills.
+
+## Key Features
+
+Explore the core capabilities that make Danilo Ramos Documentation stand out.
+
+<Columns cols={3}>
+  <Card title="Custom Dashboards" icon="bar-chart-3" href="/docs/dashboards">
+    Build drag-and-drop dashboards with charts, tables, and KPIs tailored to client needs.
+  </Card>
+  <Card title="Real-Time Data" icon="refresh-cw" href="/docs/data-sources">
+    Pull live data from multiple sources and update visualizations automatically.
+  </Card>
+  <Card title="Client Sharing" icon="share-2" href="/docs/sharing">
+    Generate secure, branded links or embed codes for seamless client access.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  All dashboards use your brand color `#3B82F6` by default for consistent professional branding.
+</Callout>
+
+## Who It's For
+
+<Tabs>
+  <Tab title="Marketing Consultants" icon="users">
+    You design and manage dashboards. Connect data sources, customize layouts, and track client engagement analytics.
+    
+    Key benefits:
+    - Save hours on manual reporting
+    - Impress clients with interactive visuals
+    - Scale to multiple clients easily
+  </Tab>
+  <Tab title="Your Clients" icon="eye">
+    Clients view dashboards without logins. Access metrics like traffic growth, conversion rates, and ad spend ROI on any device.
+    
+    No setup required—just click the link you share.
+  </Tab>
+</Tabs>
+
+## Get Started in Minutes
+
+Follow these steps to launch your first dashboard.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Create your free account at `https://app.danilodocs.com/register`.
+  </Step>
+  <Step title="Connect Data" icon="link">
+    Add sources like Google Analytics or CSV uploads via the dashboard setup.
+  </Step>
+  <Step title="Build Dashboard" icon="layout">
+    Drag widgets onto the canvas and apply your brand color `#3B82F6`.
+  </Step>
+  <Step title="Share" icon="send">
+    Generate a shareable link or embed code.
+  </Step>
+</Steps>
+
+### Embed Example
+
+Embed dashboards in client reports or websites.
+
+<CodeGroup tabs="HTML,React">
+  ```html
+  <iframe
+    src="https://app.danilodocs.com/embed/YOUR_DASHBOARD_ID"
+    width="100%"
+    height="600"
+    frameborder="0"
+  ></iframe>
+  ```
+  ```jsx
+  import { useEffect } from 'react';
+
+  function DashboardEmbed() {
+    useEffect(() => {
+      const script = document.createElement('script');
+      script.src = 'https://app.danilodocs.com/embed.js';
+      script.async = true;
+      script.dataset.dashboardId = 'YOUR_DASHBOARD_ID';
+      document.body.appendChild(script);
+    }, []);
+
+    return <div id="danilo-dashboard" style={{ height: '600px' }} />;
+  }
+  ```
+</CodeGroup>
+
+## Next Steps
+
+<Expandable title="Advanced Features" default-open="false">
+  Dive deeper with API integrations, custom scripts, and team collaboration tools.
+  
+  ```mermaid
+  graph LR
+      A[Connect Data] --> B[Build Dashboard]
+      B --> C[Customize]
+      C --> D[Share & Embed]
+      D --> E[Client Views]
+  ```
+</Expandable>
+
+Ready to transform your reporting? Start building today.

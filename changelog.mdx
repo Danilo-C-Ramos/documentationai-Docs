@@ -1,0 +1,146 @@
+---
+title: Changelog
+description: Track the evolution of Danilo Ramos Documentation with detailed release notes, including new features, improvements, and bug fixes.
+---
+
+## Recent Releases
+
+Stay updated with the latest enhancements in Danilo Ramos Documentation, your web app for marketing consultants to build client dashboards showing marketing results and data. Review release notes below to see what's new.
+
+<Columns cols={3}>
+  <Card title="v1.2.0" icon="zap" href="#v120">
+    Real-time dashboard updates and improved data exports.
+  </Card>
+  <Card title="v1.1.0" icon="trending-up" href="#v110">
+    Advanced analytics filters and client sharing.
+  </Card>
+  <Card title="v1.0.0" icon="rocket" href="#v100">
+    Initial release with core dashboard features.
+  </Card>
+</Columns>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time data synchronization for live marketing metrics
+- Introduced PDF and CSV export options for client reports
+
+## Improvements
+
+- Enhanced dashboard performance by `>30%` for large datasets
+- Better mobile responsiveness for on-the-go consulting
+
+## Bug Fixes
+
+- Fixed chart rendering issues with missing data points
+- Resolved authentication errors during session timeouts
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Implemented custom filters for campaign performance analytics
+- Added secure client sharing links with expiration dates
+
+## Bug Fixes
+
+- Corrected data import failures from Google Analytics
+- Fixed UI glitches in metric selection dropdowns
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature"]}>
+
+## Initial Release
+
+- Core dashboard builder for marketing KPIs
+- Integration with popular sources like Google Analytics and Meta Ads
+- User authentication and multi-client workspace support
+
+</Update>
+
+## Upgrading Your Installation
+
+Follow these steps to update Danilo Ramos Documentation smoothly. Backup your data first.
+
+<Steps>
+  <Step title="Backup Data" icon="database">
+    Export your dashboards and client data.
+
+    ```bash
+    docker-compose exec app pg_dump -U postgres marketing_db > backup.sql
+    ```
+  </Step>
+  <Step title="Pull Latest" icon="download">
+    Fetch the newest code from your repository.
+
+    <CodeGroup tabs="npm,yarn">
+    ```bash
+    npm run update
+    ```
+    ```bash
+    yarn upgrade
+    ```
+    </CodeGroup>
+  </Step>
+  <Step title="Restart Services" icon="refresh-cw">
+    Apply changes and verify.
+
+    ```bash
+    docker-compose down && docker-compose up -d
+    ```
+  </Step>
+</Steps>
+
+<Callout kind="alert">
+  Breaking change in v1.2.0: Update your `{API_KEY}` environment variable to the new format `DANILO_API_KEY`.
+</Callout>
+
+## Migration Notes by Version
+
+<Tabs>
+  <Tab title="v1.2.0" icon="zap">
+
+    Update database schema:
+
+    ```sql
+    ALTER TABLE dashboards ADD COLUMN real_time_sync BOOLEAN DEFAULT false;
+    ```
+
+  </Tab>
+  <Tab title="v1.1.0" icon="settings">
+
+    Migrate client data:
+
+    ```javascript
+    // In your migration script
+    await db.clients.updateMany({ sharingEnabled: true }, { $set: { expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000) } });
+    ```
+
+  </Tab>
+</Tabs>
+
+## Known Issues and Resolutions
+
+| Issue | Status | Workaround |
+|-------|--------|------------|
+| Slow loading on shared links | Fixed in v1.2.0 | Use private workspaces temporarily |
+| Export fails for `>10MB` datasets | Open | Compress data before export |
+| Mobile Safari chart zoom | Fixed in v1.2.0 | Update to latest version |
+
+<Expandable title="Detailed Resolution Logs" default-open="false">
+
+Review full logs at `/logs/resolutions.md`. Common fix for exports:
+
+```bash
+npm install csv-writer@latest
+```
+
+</Expandable>
+
+<Callout kind="tip">
+  Subscribe to notifications for instant alerts on new releases and critical fixes.
+</Callout>

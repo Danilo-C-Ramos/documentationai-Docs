@@ -1,0 +1,153 @@
+---
+title: Core Features and Concepts
+description: Explore the essential features of Danilo Ramos Documentation that enable seamless data visualization and client reporting for marketing efforts.
+---
+
+## Overview
+
+Danilo Ramos Documentation empowers marketing consultants to build interactive dashboards for clients. You create customized views of key metrics like impressions, clicks, conversions, and ROI. Share secure links with granular permissions, and generate automated reports.
+
+<Columns cols={3}>
+  <Card title="Customization" icon="settings" href="#dashboard-customization">
+    Tailor layouts, widgets, and themes to match client branding.
+  </Card>
+  <Card title="Visualizations" icon="bar-chart-3" href="#data-visualization">
+    Choose from charts, graphs, and tables for clear insights.
+  </Card>
+  <Card title="Client Management" icon="users" href="#client-access">
+    Control access with roles and real-time collaboration.
+  </Card>
+</Columns>
+
+## Dashboard Customization
+
+Customize dashboards to reflect your client's brand and priorities. Drag and drop widgets, adjust layouts, and apply themes.
+
+<Steps>
+  <Step title="Create Dashboard" icon="plus">
+    Start a new dashboard from the main menu.
+  </Step>
+  <Step title="Add Widgets" icon="layout">
+    Select metrics like `impressions`, `clicks`, or `conversions`.
+  </Step>
+  <Step title="Apply Theme" icon="palette">
+    Upload logo and set colors (e.g., primary: `#3B82F6`).
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Save templates for reusable dashboard setups across clients.
+</Callout>
+
+## Data Visualization Tools
+
+Visualize marketing data with interactive charts. Support includes line graphs for trends, pie charts for distributions, and heatmaps for performance.
+
+<Tabs>
+  <Tab title="Line Chart" icon="trending-up">
+    Track campaign performance over time.
+
+    ```javascript
+    const config = {
+      type: 'line',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar'],
+        datasets: [{
+          label: 'Clicks',
+          data: [1200, 1900, 3000]
+        }]
+      }
+    };
+    ```
+  </Tab>
+  <Tab title="Bar Chart" icon="bar-chart">
+    Compare channels side-by-side.
+
+    ```javascript
+    const config = {
+      type: 'bar',
+      data: {
+        labels: ['Google', 'Facebook', 'Email'],
+        datasets: [{
+          label: 'Conversions',
+          data: [450, 320, 210]
+        }]
+      }
+    };
+    ```
+  </Tab>
+</Tabs>
+
+## Client Access and Permission Management
+
+Grant clients view-only access or editing rights. Set expiration dates and track views.
+
+Use the API to manage programmatically:
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+const response = await fetch('https://api.drdocs.com/v1/clients', {
+  method: 'POST',
+  headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` },
+  body: JSON.stringify({
+    email: 'client@example.com',
+    permissions: ['view', 'export']
+  })
+});
+```
+```python
+import requests
+
+response = requests.post(
+    'https://api.drdocs.com/v1/clients',
+    headers={'Authorization': f'Bearer {YOUR_API_KEY}'},
+    json={
+        'email': 'client@example.com',
+        'permissions': ['view', 'export']
+    }
+)
+```
+</CodeGroup>
+
+| Permission | Description | Use Case |
+|------------|-------------|----------|
+| `view` | Read-only access | Client reviews |
+| `edit` | Modify widgets | Collaborative edits |
+| `export` | Download reports | Offline analysis |
+
+<Callout kind="alert">
+  Revoke access immediately if a client contract ends.
+</Callout>
+
+## Analytics and Reporting Capabilities
+
+Generate scheduled reports with automated emails. Include summaries, trends, and recommendations.
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant D as Dashboard
+  participant R as Report Engine
+  U->>D: Schedule Report
+  D->>R: Generate PDF/CSV
+  R->>U: Email Delivery
+```
+
+<ExpandableGroup>
+  <Expandable title="Advanced Scheduling" default-open="false">
+    Set daily, weekly, or custom cron jobs.
+
+    ```javascript
+    {
+      frequency: 'weekly',
+      time: '09:00',
+      recipients: ['client@example.com']
+    }
+    ```
+  </Expandable>
+  <Expandable title="Custom Metrics">
+    Define formulas like `ROI = (revenue - cost) / cost`.
+  </Expandable>
+</ExpandableGroup>
+
+These features streamline your workflow, letting you focus on strategy while clients get actionable insights.

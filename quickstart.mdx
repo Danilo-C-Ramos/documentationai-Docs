@@ -1,0 +1,136 @@
+---
+title: Quickstart Guide
+description: Get up and running with Danilo Ramos Documentation in minutes, from account creation to building your first client dashboard.
+---
+
+## Overview
+
+Danilo Ramos Documentation lets marketing consultants create interactive dashboards for clients to visualize marketing results and data. Follow these steps to sign up, explore the interface, connect sources like Google Analytics or Facebook Ads, build your first dashboard, and share it securely.
+
+You'll need an email address and access to your data source credentials (use `{YOUR_API_KEY}` placeholders for testing).
+
+<Callout kind="tip">
+Prepare your data source credentials beforehand, such as Google Analytics property ID or Facebook Ads account ID.
+</Callout>
+
+## Follow These Steps
+
+<Steps>
+  <Step title="Sign Up for an Account" icon="user-plus">
+
+  Visit [app.daniloramos.com](https://app.daniloramos.com) and click **Sign Up**.
+
+  1. Enter your email and create a password.
+  2. Verify your email via the confirmation link.
+  3. Complete the onboarding quiz about your consulting focus (takes `<30s`).
+
+  Your account dashboard loads automatically.
+
+  </Step>
+
+  <Step title="Navigate the Dashboard Interface" icon="layout-dashboard">
+
+  The main interface includes:
+
+  | Section       | Purpose                          |
+  |---------------|----------------------------------|
+  | **Workspaces** | Manage client projects           |
+  | **Data Sources** | Connect and monitor integrations |
+  | **Templates**  | Start with pre-built dashboards  |
+  | **Analytics** | View platform-wide insights      |
+
+  Use the left sidebar to switch workspaces. The top bar shows notifications and search.
+
+  </Step>
+
+  <Step title="Connect Initial Data Sources" icon="database">
+
+  Click **Data Sources** > **Add New**.
+
+  <Tabs>
+    <Tab title="Google Analytics" icon="google-analytics">
+
+      1. Select **Google Analytics 4**.
+      2. Paste your `{PROPERTY_ID}` (found in GA admin).
+      3. Authorize via OAuth.
+
+      ```javascript
+      // Example property config (auto-detected)
+      {
+        "type": "google-analytics",
+        "propertyId": "123456789",
+        "metrics": ["sessions", "bounceRate"]
+      }
+      ```
+
+    </Tab>
+    <Tab title="Facebook Ads" icon="facebook">
+
+      1. Select **Facebook Ads**.
+      2. Enter `{ACCESS_TOKEN}` and `{ACCOUNT_ID}`.
+      3. Choose ad accounts to sync.
+
+      ```javascript
+      // Sample connection payload
+      {
+        "type": "facebook-ads",
+        "accessToken": "YOUR_ACCESS_TOKEN",
+        "accountId": "act_123456789"
+      }
+      ```
+
+    </Tab>
+  </Tabs>
+
+  Sync starts immediately—data appears in `<5m`.
+
+  </Step>
+
+  <Step title="Create and Share Your First Dashboard" icon="bar-chart-3">
+
+  1. Click **New Dashboard** > **Marketing Overview** template.
+  2. Drag widgets: Sessions chart from GA, Spend from FB Ads.
+  3. Customize colors (brand: `#3B82F6`).
+  4. Click **Share** > Generate link or embed code.
+
+  <CodeGroup tabs="Embed,Share Link">
+    ```html
+    <!-- Client embed code -->
+    <script src="https://app.daniloramos.com/embed.js"></script>
+    <div data-dashboard="dsh_abc123" data-theme="light"></div>
+    ```
+    ```bash
+    # Direct shareable URL
+    https://app.daniloramos.com/share/dsh_abc123?client=acme-corp
+    ```
+  </CodeGroup>
+
+  Clients view live data without accounts.
+
+  </Step>
+</Steps>
+
+## Next Steps
+
+<Columns cols={3}>
+  <Card title="Advanced Dashboards" icon="trending-up" href="/docs/advanced-dashboards">
+    Add custom metrics and AI insights.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="/docs/collaboration">
+    Invite team members and set permissions.
+  </Card>
+  <Card title="Custom Integrations" icon="plug" href="/docs/integrations">
+    Connect CRMs and other tools via API.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+Congratulations! You've built and shared your first client dashboard. Monitor usage in **Analytics**.
+</Callout>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+
+- **Data not syncing?** Check `{API_KEY}` permissions and retry connection.
+- **Embed not loading?** Ensure `data-dashboard` ID matches exactly.
+
+</Expandable>
